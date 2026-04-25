@@ -8,14 +8,14 @@ body {
   padding-top: 50px;
 }
 
-.app {
+.container {
   width: 400px;
 }
 
 #chat {
   height: 400px;
-  background: #111827;
   overflow-y: auto;
+  background: #111827;
   padding: 10px;
   margin-bottom: 10px;
   border-radius: 8px;
@@ -34,18 +34,4 @@ body {
 
 .ai {
   background: #374151;
-}
-
-input {
-  width: 70%;
-  padding: 10px;
-}
-
-button {
-  padding: 10px;
-  width: 25%;
-  background: #3b82f6;
-  color: white;
-  border: none;
-  cursor: pointer;
 }
