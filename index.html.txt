@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Gemini AI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <h2>🤖 Gemini AI</h2>
+
+  <div id="chat"></div>
+
+  <input id="input" placeholder="Mesaj yaz..." maxlength="200"/>
+  <button onclick="send()">Gönder</button>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

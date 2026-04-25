@@ -1,0 +1,76 @@
+const API_KEY = "BURAYA_GEMINI_KEY";
+
+const chat = document.getElementById("chat");
+const input = document.getElementById("input");
+
+// 🔒 LIMITLER
+let lastRequestTime = 0;
+const REQUEST_DELAY = 4000; // 4 saniye
+const MAX_LENGTH = 200;
+
+function add(text, type) {
+  const div = document.createElement("div");
+  div.classList.add("msg", type);
+  div.innerText = text;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+async function send() {
+  const message = input.value.trim();
+
+  // 🚫 boş mesaj
+  if (!message) return;
+
+  // 🚫 uzunluk sınırı
+  if (message.length > MAX_LENGTH) {
+    alert("Mesaj çok uzun (max 200 karakter)");
+    return;
+  }
+
+  // 🚫 spam koruma (rate limit)
+  const now = Date.now();
+  if (now - lastRequestTime < REQUEST_DELAY) {
+    alert("Çok hızlı gönderiyorsun (4 sn bekle)");
+    return;
+  }
+  lastRequestTime = now;
+
+  add(message, "user");
+  input.value = "";
+
+  add("Yazıyor...", "ai");
+
+  try {
+    const res = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${API_KEY}`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          contents: [
+            {
+              parts: [{ text: message }]
+            }
+          ]
+        })
+      }
+    );
+
+    const data = await res.json();
+
+    chat.lastChild.remove(); // "Yazıyor..." sil
+
+    const reply =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "Hata oluştu";
+
+    add(reply, "ai");
+
+  } catch (err) {
+    chat.lastChild.remove();
+    add("Bağlantı hatası ❌", "ai");
+  }
+}
